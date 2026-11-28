@@ -1,3 +1,4 @@
+import re
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from .models import User, CareerOpportunity, InsurancePartner, PatientFAQ
@@ -27,7 +28,7 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
 class PatientRegistrationSerializer(serializers.ModelSerializer):
     password = serializers.CharField(
         write_only=True,
-        min_length=8,
+        min_length=10,
         style={"input_type": "password"}
     )
 
@@ -41,6 +42,39 @@ class PatientRegistrationSerializer(serializers.ModelSerializer):
             "password",
         ]
         read_only_fields = ["user_id"]
+
+    def validate_email(self, value):
+        value = value.strip().lower()
+
+        if not value.endswith("@gmail.com"):
+            raise serializers.ValidationError(
+                "Only Gmail addresses ending in @gmail.com are allowed."
+            )
+
+        return value
+
+    def validate_password(self, value):
+        if not re.search(r"[A-Z]", value):
+            raise serializers.ValidationError(
+                "Password must contain at least one uppercase letter."
+            )
+
+        if not re.search(r"[a-z]", value):
+            raise serializers.ValidationError(
+                "Password must contain at least one lowercase letter."
+            )
+
+        if not re.search(r"[0-9]", value):
+            raise serializers.ValidationError(
+                "Password must contain at least one number."
+            )
+
+        if not re.search(r"[^A-Za-z0-9]", value):
+            raise serializers.ValidationError(
+                "Password must contain at least one special character."
+            )
+
+        return value
 
     def create(self, validated_data):
         return User.objects.create_user(
