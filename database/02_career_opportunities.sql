@@ -26,3 +26,29 @@ VALUES
  'Assist with helpdesk support, network diagnostics, and hospital management system auditing.',
  'Pursuing a BSc/Diploma in Computer Science or IT, university attachment letter.',
  '2026-12-15', 'open');
+
+ INSERT INTO `career_opportunities`
+  (`title`, `category`, `department`, `employment_type`, `location`, `description`, `requirements`, `application_deadline`, `status`)
+VALUES
+  (
+    'Kenya Registered Community Health Nurse (KRCHN)',
+    'vacancy',
+    'Maternity & Inpatient Ward',
+    'Full-Time',
+    'Ruai, Nairobi',
+    'Deliver compassionate inpatient nursing care, antenatal monitoring, and safe delivery support.',
+    'Diploma in KRCHN, valid Nursing Council of Kenya (NCK) practicing license, 2+ years hospital experience.',
+    '2026-12-28',
+    'open'
+  ),
+  (
+    'Medical Laboratory Technologist Intern',
+    'internship',
+    'Diagnostic Laboratory',
+    '6-Month Internship',
+    'Ruai, Nairobi',
+    'Assist with routine hematology, clinical chemistry, microbiology specimen processing, and quality control.',
+    'Diploma or BSc in Medical Laboratory Sciences, KMLTTB student/intern registration.',
+    '2026-12-22',
+    'open'
+  );
