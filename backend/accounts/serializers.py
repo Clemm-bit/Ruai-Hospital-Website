@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
-from .models import User
+from .models import User, CareerOpportunity
 
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
@@ -70,3 +70,8 @@ class PatientProfileSerializer(serializers.ModelSerializer):
             "email",
             "created_at",
         ]
+
+class CareerOpportunitySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CareerOpportunity
+        fields = '__all__'

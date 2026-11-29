@@ -5,6 +5,7 @@ from .views import (
     CustomTokenObtainPairView,
     PatientRegistrationView,
     PatientProfileView,
+    list_career_opportunities,
 )
 
 urlpatterns = [
@@ -191,6 +192,10 @@ urlpatterns += [
         ContactMessageDetailView.as_view(),
         name="contact-detail"
     ),
+    path(
+        "careers/",
+        list_career_opportunities, 
+        name="list_career_opportunities"),
 ]
 
 from .setting_views import (
