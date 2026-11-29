@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import Contact from './pages/Contact';
 import ContactFormPage from './pages/ContactFormPage';
 import Careers from './pages/Careers';
+import PatientsVisitors from './pages/PatientsVisitors';
 import './App.css';
 
 
@@ -46,7 +47,7 @@ export default function App() {
             <Route path="/services" element={<PlaceholderPage title="Our Services Overview" />} />
             <Route path="/services/clinical" element={<PlaceholderPage title="Clinical Services" />} />
             <Route path="/services/support" element={<PlaceholderPage title="Support Services" />} />
-            <Route path="/patients-visitors" element={<PlaceholderPage title="Patients & Visitors Guide" />} />
+            <Route path="/patients-visitors" element={<PatientsVisitors />} />
             <Route path="/careers" element={<Careers />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/contact/feedback" element={<ContactFormPage mode="feedback" />} />

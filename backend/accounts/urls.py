@@ -6,6 +6,7 @@ from .views import (
     PatientRegistrationView,
     PatientProfileView,
     list_career_opportunities,
+    PatientsVisitorsInfoView
 )
 
 urlpatterns = [
@@ -14,6 +15,7 @@ urlpatterns = [
     path("refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("logout/", TokenBlacklistView.as_view(), name="token_blacklist"),
     path("profile/", PatientProfileView.as_view(), name="patient-profile"),
+    path('patients-visitors/', PatientsVisitorsInfoView.as_view(), name='patients-visitors-info'),
 ]
 
 from .department_views import (

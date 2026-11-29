@@ -4,13 +4,16 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.views import TokenObtainPairView
+from rest_framework.views import APIView
 
-from .models import User, CareerOpportunity
+from .models import User, CareerOpportunity, InsurancePartner, PatientFAQ
 from .serializers import (
     CustomTokenObtainPairSerializer,
     PatientRegistrationSerializer,
     PatientProfileSerializer,
     CareerOpportunitySerializer,
+    InsurancePartnerSerializer,
+    PatientFAQSerializer
 )
 
 
@@ -46,3 +49,14 @@ def list_career_opportunities(request):
         queryset = queryset.filter(category=category)
     serializer = CareerOpportunitySerializer(queryset, many=True)
     return Response(serializer.data)
+
+class PatientsVisitorsInfoView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        partners = InsurancePartner.objects.filter(status='active')
+        faqs = PatientFAQ.objects.filter(status='published')
+        return Response({
+            'insurance_partners': InsurancePartnerSerializer(partners, many=True).data,
+            'faqs': PatientFAQSerializer(faqs, many=True).data,
+        })
