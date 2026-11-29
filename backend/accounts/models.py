@@ -123,3 +123,51 @@ class CareerOpportunity(models.Model):
 
     def __str__(self):
         return f"{self.title} ({self.category})"
+    
+class InsurancePartner(models.Model):
+    STATUS_CHOICES = [
+        ('active', 'Active'),
+        ('inactive', 'Inactive'),
+    ]
+
+    partner_id = models.AutoField(primary_key=True)
+    name = models.CharField(max_length=120)
+    logo_url = models.CharField(max_length=255, blank=True, null=True)
+    coverage_type = models.CharField(max_length=100, default='Outpatient & Inpatient')
+    notes = models.CharField(max_length=255, blank=True, null=True)
+    display_order = models.IntegerField(default=1)
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='active')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        managed = False
+        db_table = 'insurance_partners'
+        ordering = ['display_order', 'name']
+
+    def __str__(self):
+        return self.name
+
+
+class PatientFAQ(models.Model):
+    STATUS_CHOICES = [
+        ('published', 'Published'),
+        ('draft', 'Draft'),
+    ]
+
+    faq_id = models.AutoField(primary_key=True)
+    question = models.CharField(max_length=255)
+    answer = models.TextField()
+    category = models.CharField(max_length=80, default='General')
+    display_order = models.IntegerField(default=1)
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='published')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        managed = False
+        db_table = 'patient_faqs'
+        ordering = ['display_order', 'faq_id']
+        verbose_name = 'Patient FAQ'
+        verbose_name_plural = 'Patient FAQs'
+
+    def __str__(self):
+        return self.question
