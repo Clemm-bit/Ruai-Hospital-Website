@@ -1,11 +1,16 @@
 from rest_framework import generics
-from rest_framework.permissions import AllowAny
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.exceptions import PermissionDenied
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
 from rest_framework_simplejwt.views import TokenObtainPairView
 
-from .models import User
+from .models import User, CareerOpportunity
 from .serializers import (
     CustomTokenObtainPairSerializer,
     PatientRegistrationSerializer,
+    PatientProfileSerializer,
+    CareerOpportunitySerializer,
 )
 
 
@@ -19,11 +24,6 @@ class PatientRegistrationView(generics.CreateAPIView):
     permission_classes = [AllowAny]
 
 
-from rest_framework import generics
-from rest_framework.permissions import IsAuthenticated
-from .serializers import PatientProfileSerializer
-
-
 class PatientProfileView(generics.RetrieveUpdateAPIView):
     serializer_class = PatientProfileSerializer
     permission_classes = [IsAuthenticated]
@@ -32,7 +32,17 @@ class PatientProfileView(generics.RetrieveUpdateAPIView):
         user = self.request.user
 
         if user.role != "patient":
-            from rest_framework.exceptions import PermissionDenied
             raise PermissionDenied("Only patients can access this profile.")
 
         return user
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def list_career_opportunities(request):
+    queryset = CareerOpportunity.objects.filter(status='open')
+    category = request.query_params.get('category')
+    if category in ['vacancy', 'internship']:
+        queryset = queryset.filter(category=category)
+    serializer = CareerOpportunitySerializer(queryset, many=True)
+    return Response(serializer.data)

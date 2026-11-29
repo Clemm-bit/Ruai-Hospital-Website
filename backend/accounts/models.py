@@ -102,3 +102,24 @@ class User(AbstractBaseUser):
 
     def has_module_perms(self, app_label):
         return self.is_active and self.is_superuser
+
+class CareerOpportunity(models.Model):
+    opportunity_id = models.AutoField(primary_key=True)
+    title = models.CharField(max_length=150)
+    category = models.CharField(max_length=20)  # 'vacancy' or 'internship'
+    department = models.CharField(max_length=100)
+    employment_type = models.CharField(max_length=60)
+    location = models.CharField(max_length=100, default='Ruai, Nairobi')
+    description = models.TextField()
+    requirements = models.TextField(blank=True, null=True)
+    application_deadline = models.DateField()
+    status = models.CharField(max_length=20, default='open')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        managed = False
+        db_table = 'career_opportunities'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.title} ({self.category})"

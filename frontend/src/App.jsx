@@ -5,7 +5,9 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Contact from './pages/Contact';
 import ContactFormPage from './pages/ContactFormPage';
+import Careers from './pages/Careers';
 import './App.css';
+
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
@@ -45,7 +47,7 @@ export default function App() {
             <Route path="/services/clinical" element={<PlaceholderPage title="Clinical Services" />} />
             <Route path="/services/support" element={<PlaceholderPage title="Support Services" />} />
             <Route path="/patients-visitors" element={<PlaceholderPage title="Patients & Visitors Guide" />} />
-            <Route path="/careers" element={<PlaceholderPage title="Careers & Internships" />} />
+            <Route path="/careers" element={<Careers />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/contact/feedback" element={<ContactFormPage mode="feedback" />} />
             <Route path="/contact/concern" element={<ContactFormPage mode="concern" />} />
