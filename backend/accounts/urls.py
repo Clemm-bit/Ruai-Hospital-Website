@@ -3,10 +3,12 @@ from rest_framework_simplejwt.views import TokenRefreshView, TokenBlacklistView
 
 from .views import (
     CustomTokenObtainPairView,
+    HospitalLeadersListView,
     PatientRegistrationView,
     PatientProfileView,
     list_career_opportunities,
-    PatientsVisitorsInfoView
+    PatientsVisitorsInfoView,
+    
 )
 
 urlpatterns = [
@@ -16,6 +18,7 @@ urlpatterns = [
     path("logout/", TokenBlacklistView.as_view(), name="token_blacklist"),
     path("profile/", PatientProfileView.as_view(), name="patient-profile"),
     path('patients-visitors/', PatientsVisitorsInfoView.as_view(), name='patients-visitors-info'),
+    path('leaders/', HospitalLeadersListView.as_view(), name='hospital-leaders'),
 ]
 
 from .department_views import (

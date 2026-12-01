@@ -171,3 +171,30 @@ class PatientFAQ(models.Model):
 
     def __str__(self):
         return self.question
+
+
+class HospitalLeader(models.Model):
+    STATUS_CHOICES = [
+        ('active', 'Active'),
+        ('inactive', 'Inactive'),
+    ]
+
+    leader_id = models.AutoField(primary_key=True)
+    full_name = models.CharField(max_length=120)
+    role_title = models.CharField(max_length=120)
+    department = models.CharField(max_length=100, blank=True, null=True)
+    qualifications = models.CharField(max_length=255, blank=True, null=True)
+    bio = models.TextField(blank=True, null=True)
+    photo_url = models.CharField(max_length=255, blank=True, null=True)
+    show_on_home = models.BooleanField(default=True)
+    display_order = models.IntegerField(default=1)
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='active')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        managed = False
+        db_table = 'hospital_leaders'
+        ordering = ['display_order', 'leader_id']
+
+    def __str__(self):
+        return f"{self.full_name} - {self.role_title}"

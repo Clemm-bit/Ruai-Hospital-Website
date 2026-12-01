@@ -6,14 +6,17 @@ from rest_framework.response import Response
 from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework.views import APIView
 
-from .models import User, CareerOpportunity, InsurancePartner, PatientFAQ
+from .models import User, CareerOpportunity, InsurancePartner, PatientFAQ, HospitalLeader
 from .serializers import (
     CustomTokenObtainPairSerializer,
     PatientRegistrationSerializer,
     PatientProfileSerializer,
     CareerOpportunitySerializer,
     InsurancePartnerSerializer,
-    PatientFAQSerializer
+    PatientFAQSerializer,
+    HospitalLeaderSerializer
+
+    
 )
 
 
@@ -60,3 +63,12 @@ class PatientsVisitorsInfoView(APIView):
             'insurance_partners': InsurancePartnerSerializer(partners, many=True).data,
             'faqs': PatientFAQSerializer(faqs, many=True).data,
         })
+        
+class HospitalLeadersListView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        leaders = HospitalLeader.objects.filter(status='active')
+        if request.query_params.get('home') == 'true':
+            leaders = leaders.filter(show_on_home=True)
+        return Response(HospitalLeaderSerializer(leaders, many=True).data)
