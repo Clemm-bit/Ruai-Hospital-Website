@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import CareerOpportunity, InsurancePartner, PatientFAQ
+from .models import CareerOpportunity, InsurancePartner, PatientFAQ, HospitalLeader
 
 
 @admin.register(CareerOpportunity)
@@ -23,3 +23,10 @@ class PatientFAQAdmin(admin.ModelAdmin):
     list_editable = ('display_order', 'status')
     list_filter = ('status', 'category')
     search_fields = ('question', 'answer')
+    
+@admin.register(HospitalLeader)
+class HospitalLeaderAdmin(admin.ModelAdmin):
+    list_display = ('full_name', 'role_title', 'department', 'show_on_home', 'display_order', 'status')
+    list_editable = ('show_on_home', 'display_order', 'status')
+    list_filter = ('status', 'show_on_home', 'department')
+    search_fields = ('full_name', 'role_title', 'qualifications', 'bio')

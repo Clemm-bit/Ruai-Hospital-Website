@@ -7,19 +7,12 @@ import slide2 from '../assets/slide2.jpg';
 import slide3 from '../assets/slide3.jpg';
 import slide4 from '../assets/slide4.jpg';
 
-// 2. Leader Images (update filenames to match your actual leader photos in src/assets/)
-import leader1 from '../assets/boardchairperson.jpg';
-import leader2 from '../assets/groupceo.jpg';
-import leader3 from '../assets/managingDirector.jpg';
-import leader4 from '../assets/internalAudit.jpg';
-import leader5 from '../assets/companySecretary.jpg';
-import leader6 from '../assets/director1.jpg';
-import leader7 from '../assets/director2.jpg';
-
-
 
 
 import './Home.css';
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/auth';
 
 const slides = [
   {
@@ -109,15 +102,7 @@ const coreServices = [
   },
 ];
 
-const leaders = [
-  { name: 'Dr. Samuel Kariuki', role: 'Board Chairperson', photo: leader1 },
-  { name: 'Dr. Viraj Singh', role: 'Group Chief Executive Officer', photo: leader2 },
-  { name: 'Dr. David kamau', role: 'Managing Director', photo: leader3 },
-  { name: 'Mr. Peter Otieno', role: 'Head of Internal Audit', photo: leader4 },
-  { name: 'Ms. Faith Mutua', role: 'Company Secretary', photo: leader5 },
-  { name: 'Dr. Grace Wanjiku', role: 'Board Director', photo: leader6 },
-  { name: 'Dr. Boniface Wamalwa', role: 'Board Director', photo: leader7 },
-];
+
 
 const hospitalStats = [
   {
@@ -161,6 +146,7 @@ const hospitalStats = [
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [leaders, setLeaders] = useState([]);
   const leadersTrackRef = useRef(null);
 
   // Auto-advance carousel every 5 seconds
@@ -169,6 +155,14 @@ export default function Home() {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 5000);
     return () => clearInterval(timer);
+  }, []);
+
+  //fetch leaders from Django when the home page loads
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/leaders/?home=true`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => setLeaders(Array.isArray(data) ? data : []))
+      .catch(() => setLeaders([]));
   }, []);
 
   const nextSlide = () => {
@@ -301,20 +295,20 @@ export default function Home() {
           </div>
 
           <div className="leaders-horizontal-track" ref={leadersTrackRef}>
-            {leaders.map((leader, index) => (
-              <div className="leader-card" key={index}>
+              {leaders.map((leader) => (
+               <div className="leader-card" key={leader.leader_id}>
                 <div className="leader-photo-wrap">
                   <img
-                    src={leader.photo}
-                    alt={leader.name}
+                    src={leader.photo_url}
+                    alt={leader.full_name}
                     className="leader-photo"
                   />
                 </div>
-                <h3 className="leader-name">{leader.name}</h3>
-                <p className="leader-role">{leader.role}</p>
-              </div>
+                <h3 className="leader-name">{leader.full_name}</h3>
+                <p className="leader-role">{leader.role_title}</p>
+               </div>
             ))}
-          </div>
+         </div>
         </div>
       </section>
 

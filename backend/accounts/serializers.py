@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
-from .models import User, CareerOpportunity, InsurancePartner, PatientFAQ
+from .models import User, CareerOpportunity, InsurancePartner, PatientFAQ, HospitalLeader
 
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
@@ -98,6 +98,22 @@ class PatientFAQSerializer(serializers.ModelSerializer):
             'question',
             'answer',
             'category',
+            'display_order',
+            'status',
+        ]
+        
+class HospitalLeaderSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HospitalLeader
+        fields = [
+            'leader_id',
+            'full_name',
+            'role_title',
+            'department',
+            'qualifications',
+            'bio',
+            'photo_url',
+            'show_on_home',
             'display_order',
             'status',
         ]
