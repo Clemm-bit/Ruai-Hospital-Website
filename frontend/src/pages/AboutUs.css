@@ -1,0 +1,118 @@
+/* Layer 1: History Section (Pure White Background) */
+.about-history-layer {
+  background-color: #ffffff;
+  padding: 3.5rem 1.5rem 4rem;
+}
+
+.about-history-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.about-history-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #0b4f9f;
+  margin: 0 0 1.25rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.about-history-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 4px;
+  background-color: #16a34a;
+  border-radius: 2px;
+}
+
+.about-history-content p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #334155;
+  margin: 0 0 1.15rem;
+}
+
+.about-history-content p:last-child {
+  margin-bottom: 0;
+}
+
+.about-leaders-status {
+  text-align: center;
+  color: #475569;
+  padding: 1.5rem 0;
+}
+
+/* Layer 3: Mission & Vision Side-by-Side Feature Cards */
+.about-mv-layer {
+  background-color: #ffffff;
+  padding: 4rem 1.5rem 4.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.mv-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 1050px;
+  margin: 2rem auto 0;
+}
+
+.mv-feature-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #0b4f9f;
+  border-radius: 12px;
+  padding: 2.25rem 2rem;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mv-feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+}
+
+.mv-icon-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background: #e0edff;
+  color: #0b4f9f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.mv-feature-card h3 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.75rem;
+}
+
+.mv-feature-card p {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: #475569;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .about-history-layer {
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  .about-history-title {
+    font-size: 1.85rem;
+  }
+
+  .mv-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

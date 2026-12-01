@@ -7,6 +7,7 @@ import Contact from './pages/Contact';
 import ContactFormPage from './pages/ContactFormPage';
 import Careers from './pages/Careers';
 import PatientsVisitors from './pages/PatientsVisitors';
+import AboutUs from './pages/AboutUs';
 import './App.css';
 
 
@@ -43,7 +44,7 @@ export default function App() {
         <main className="app-main">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/about" element={<PlaceholderPage title="About Ruai Family Hospital" />} />
+            <Route path="/about" element={<AboutUs />} />
             <Route path="/services" element={<PlaceholderPage title="Our Services Overview" />} />
             <Route path="/services/clinical" element={<PlaceholderPage title="Clinical Services" />} />
             <Route path="/services/support" element={<PlaceholderPage title="Support Services" />} />
