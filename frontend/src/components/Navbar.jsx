@@ -1,12 +1,35 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import rfhLogo from '../assets/ruaiHospitalLogo.jpeg';
+import {
+  API_BASE_URL,
+  partitionServices,
+  DEFAULT_CLINICAL_SERVICES,
+  DEFAULT_SUPPORT_SERVICES,
+} from '../utils/servicesHelper';
 import './Navbar.css';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const [activeSubMenu, setActiveSubMenu] = useState(null);
+  const [clinicalLinks, setClinicalLinks] = useState(DEFAULT_CLINICAL_SERVICES);
+  const [supportLinks, setSupportLinks] = useState(DEFAULT_SUPPORT_SERVICES);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/services/`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          const { clinical, support } = partitionServices(data);
+          if (clinical.length > 0) setClinicalLinks(clinical);
+          if (support.length > 0) setSupportLinks(support);
+        }
+      })
+      .catch(() => {
+        // Keep default fallback links if API is offline
+      });
+  }, []);
 
   const toggleDropdown = (name) => {
     setOpenDropdown((prev) => (prev === name ? null : name));
@@ -24,14 +47,11 @@ export default function Navbar() {
       {/* Top Row: Centered Logo & Mobile Hamburger */}
       <div className="navbar-brand-row">
         <Link to="/" className="navbar-brand" onClick={closeAllMenus}>
-        
-            <img
+          <img
             src={rfhLogo}
             alt="Ruai Family Hospital Logo"
             className="brand-logo-img"
-            />
-          
-          
+          />
         </Link>
 
         <button
@@ -81,7 +101,7 @@ export default function Navbar() {
             </ul>
           </li>
 
-          {/* 3. Our Services + Nested Flyout Dropdown */}
+          {/* 3. Our Services + Dynamic Nested Flyout Dropdown */}
           <li
             className={`nav-item has-dropdown ${openDropdown === 'services' ? 'open' : ''}`}
             onMouseEnter={() => setOpenDropdown('services')}
@@ -105,7 +125,7 @@ export default function Navbar() {
             </div>
 
             <ul className="dropdown-menu">
-              {/* Clinical Services + Flyout Box */}
+              {/* Clinical Services + Dynamic Flyout Box */}
               <li
                 className={`dropdown-sub-item ${activeSubMenu === 'clinical' ? 'sub-open' : ''}`}
                 onMouseEnter={() => setActiveSubMenu('clinical')}
@@ -129,15 +149,20 @@ export default function Navbar() {
                 </div>
 
                 <ul className="flyout-menu">
-                  <li><Link to="/services/clinical#emergency" onClick={closeAllMenus}>Emergency</Link></li>
-                  <li><Link to="/services/clinical#inpatient" onClick={closeAllMenus}>Inpatient</Link></li>
-                  <li><Link to="/services/clinical#outpatient" onClick={closeAllMenus}>Outpatient</Link></li>
-                  <li><Link to="/services/clinical#maternity" onClick={closeAllMenus}>Maternity</Link></li>
-                  <li><Link to="/services/clinical#paediatrics" onClick={closeAllMenus}>Paediatrics</Link></li>
+                  {clinicalLinks.map((service) => (
+                    <li key={service.service_id}>
+                      <Link
+                        to={`/services/clinical#${service.slug}`}
+                        onClick={closeAllMenus}
+                      >
+                        {service.service_name}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </li>
 
-              {/* Support Services + Flyout Box */}
+              {/* Support Services + Dynamic Flyout Box */}
               <li
                 className={`dropdown-sub-item ${activeSubMenu === 'support' ? 'sub-open' : ''}`}
                 onMouseEnter={() => setActiveSubMenu('support')}
@@ -161,8 +186,16 @@ export default function Navbar() {
                 </div>
 
                 <ul className="flyout-menu">
-                  <li><Link to="/services/support#laboratory" onClick={closeAllMenus}>Laboratory</Link></li>
-                  <li><Link to="/services/support#pharmacy" onClick={closeAllMenus}>Pharmacy</Link></li>
+                  {supportLinks.map((service) => (
+                    <li key={service.service_id}>
+                      <Link
+                        to={`/services/support#${service.slug}`}
+                        onClick={closeAllMenus}
+                      >
+                        {service.service_name}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </li>
             </ul>
