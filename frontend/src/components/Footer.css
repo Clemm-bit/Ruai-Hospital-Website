@@ -81,3 +81,9 @@
   background-color: #1877f2;
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
+
+.footer-disclaimer {
+  font-size: 0.78rem;
+  opacity: 0.85;
+  margin-top: 0.25rem;
+}

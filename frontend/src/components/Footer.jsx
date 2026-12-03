@@ -5,9 +5,14 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-container">
+        <div>
         <p className="footer-copy">
           &copy; {new Date().getFullYear()} Ruai Family Hospital. All rights reserved.
         </p>
+        <p className="footer-disclaimer">
+               Academic Software Engineering Prototype — Developed for educational demonstration purposes only.
+        </p>
+        </div>
 
         <div className="footer-links">
           <Link to="/patients-visitors">Privacy &amp; Rights</Link>
