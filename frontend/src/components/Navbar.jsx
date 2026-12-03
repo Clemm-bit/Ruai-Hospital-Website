@@ -48,9 +48,9 @@ export default function Navbar() {
       <div className="navbar-brand-row">
         <Link to="/" className="navbar-brand" onClick={closeAllMenus}>
           <img
-            src={rfhLogo}
-            alt="Ruai Family Hospital Logo"
-            className="brand-logo-img"
+            src="/rfh_logo.svg"
+            alt="RFH Logo"
+            className="h-10 w-10 object-contain"
           />
         </Link>
 
