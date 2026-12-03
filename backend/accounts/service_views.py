@@ -1,3 +1,4 @@
+
 from rest_framework import generics, permissions
 from rest_framework.exceptions import PermissionDenied
 
@@ -6,7 +7,6 @@ from .service_serializers import ServiceSerializer
 
 
 class ServiceListCreateView(generics.ListCreateAPIView):
-
     serializer_class = ServiceSerializer
 
     def get_permissions(self):
@@ -15,11 +15,19 @@ class ServiceListCreateView(generics.ListCreateAPIView):
         return [permissions.AllowAny()]
 
     def get_queryset(self):
-        return Service.objects.select_related(
+        queryset = Service.objects.select_related(
             "department"
-        ).filter(
-            is_active=True
         ).order_by("service_name")
+
+        # Administrators can see published services and drafts.
+        if (
+            self.request.user.is_authenticated
+            and self.request.user.role == "super_admin"
+        ):
+            return queryset
+
+        # Public visitors only see published services.
+        return queryset.filter(is_active=True)
 
     def perform_create(self, serializer):
         if self.request.user.role != "super_admin":
@@ -31,7 +39,6 @@ class ServiceListCreateView(generics.ListCreateAPIView):
 
 
 class ServiceDetailView(generics.RetrieveUpdateDestroyAPIView):
-
     serializer_class = ServiceSerializer
     lookup_field = "service_id"
 

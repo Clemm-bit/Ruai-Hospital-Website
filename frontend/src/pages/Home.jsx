@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-
+import PublicNews from './PublicNews';
 // 1. Carousel Images (replace extensions if yours are .jpeg or .png)
 import slide1 from '../assets/slide1.jpg';
 import slide2 from '../assets/slide2.jpg';
@@ -311,8 +311,9 @@ export default function Home() {
          </div>
         </div>
       </section>
-
-      {/* LAYER 4: About Us Highlights (Beds, Employees, Years of Service) */}
+{/* LAYER 4: Public News and Announcements */}
+<PublicNews />
+      {/* LAYER 5: About Us Highlights (Beds, Employees, Years of Service) */}
       <section className="home-layer stats-layer">
         <div className="layer-container">
           <div className="layer-header stats-header">
