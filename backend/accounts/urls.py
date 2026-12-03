@@ -180,7 +180,6 @@ urlpatterns += [
         name="gallery-detail"
     ),
 ]
-
 from .contact_views import (
     ContactMessageListCreateView,
     ContactMessageDetailView,
@@ -199,10 +198,10 @@ urlpatterns += [
     ),
     path(
         "careers/",
-        list_career_opportunities, 
-        name="list_career_opportunities"),
+        list_career_opportunities,
+        name="list_career_opportunities"
+    ),
 ]
-
 from .setting_views import (
     HospitalSettingListCreateView,
     HospitalSettingDetailView,
@@ -218,5 +217,47 @@ urlpatterns += [
         "settings/<int:setting_id>/",
         HospitalSettingDetailView.as_view(),
         name="hospital-settings-detail"
+    ),
+]
+
+from .insurance_partner_views import (
+    InsurancePartnerListCreateView,
+    InsurancePartnerDetailView,
+)
+
+urlpatterns += [
+    path(
+        "insurance-partners/",
+        InsurancePartnerListCreateView.as_view(),
+        name="insurance-partner-list-create"
+    ),
+    path(
+        "insurance-partners/<int:partner_id>/",
+        InsurancePartnerDetailView.as_view(),
+        name="insurance-partner-detail"
+    ),
+]
+from .faq_views import FAQListCreateView, FAQDetailView
+
+urlpatterns += [
+    path("faqs/", FAQListCreateView.as_view(), name="faq-list-create"),
+    path("faqs/<int:faq_id>/", FAQDetailView.as_view(), name="faq-detail"),
+]
+
+from .leader_views import (
+    HospitalLeaderListCreateView,
+    HospitalLeaderDetailView,
+)
+
+urlpatterns += [
+    path(
+        "leaders/manage/",
+        HospitalLeaderListCreateView.as_view(),
+        name="hospital-leader-list-create"
+    ),
+    path(
+        "leaders/manage/<int:leader_id>/",
+        HospitalLeaderDetailView.as_view(),
+        name="hospital-leader-detail"
     ),
 ]

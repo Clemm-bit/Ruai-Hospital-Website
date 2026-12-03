@@ -1,3 +1,4 @@
+
 from django.db import models
 
 
@@ -12,7 +13,7 @@ class ContactMessage(models.Model):
 
     message_id = models.AutoField(primary_key=True)
     full_name = models.CharField(max_length=150)
-    email = models.CharField(max_length=150)
+    email = models.EmailField(max_length=150)
     phone = models.CharField(max_length=20, null=True, blank=True)
     subject = models.CharField(max_length=200)
     message = models.TextField()
@@ -22,13 +23,13 @@ class ContactMessage(models.Model):
         choices=STATUS_CHOICES,
         default="unread",
         null=True,
-        blank=True
+        blank=True,
     )
 
     created_at = models.DateTimeField(
         auto_now_add=True,
         null=True,
-        blank=True
+        blank=True,
     )
 
     class Meta:

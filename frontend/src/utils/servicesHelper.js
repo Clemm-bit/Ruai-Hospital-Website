@@ -1,98 +1,166 @@
+
+// Shared API configuration
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/auth';
+  import.meta.env.VITE_API_BASE_URL || '/api/auth'
 
-export function toServiceSlug(name = '') {
-  return name
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+// Retrieve the saved authentication token
+export const getAccessToken = () => {
+  return (
+    localStorage.getItem('rfh_access_token') ||
+    sessionStorage.getItem('rfh_access_token')
+  )
 }
 
-const SUPPORT_KEYWORDS = ['laboratory', 'lab', 'pharmacy', 'radiology', 'imaging', 'diagnostic'];
+// Shared API request function
+export const apiRequest = async (endpoint, options = {}) => {
+  const token = getAccessToken()
 
-export function isSupportService(service) {
-  const haystack = `${service.department_name || ''} ${service.service_name || ''}`.toLowerCase();
-  return SUPPORT_KEYWORDS.some((kw) => haystack.includes(kw));
+  const headers = {
+    ...(options.body instanceof FormData
+      ? {}
+      : { 'Content-Type': 'application/json' }),
+    ...options.headers,
+  }
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`
+  }
+
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    ...options,
+    headers,
+  })
+
+  if (response.status === 204) {
+    return null
+  }
+
+  const contentType = response.headers.get('content-type')
+  const data = contentType?.includes('application/json')
+    ? await response.json()
+    : await response.text()
+
+  if (!response.ok) {
+    const message =
+      typeof data === 'object' && data !== null
+        ? data.detail ||
+          data.message ||
+          Object.values(data).flat().join(' ')
+        : data
+
+    throw new Error(message || `Request failed (${response.status})`)
+  }
+
+  return data
 }
 
-export function partitionServices(servicesList) {
-  const clinical = [];
-  const support = [];
+// Convenient API methods
+export const apiGet = (endpoint) =>
+  apiRequest(endpoint)
 
-  servicesList.forEach((svc) => {
-    const item = {
-      ...svc,
-      slug: toServiceSlug(svc.service_name),
-    };
-    if (isSupportService(item)) {
-      support.push(item);
+export const apiPost = (endpoint, body) =>
+  apiRequest(endpoint, {
+    method: 'POST',
+    body: body instanceof FormData ? body : JSON.stringify(body),
+  })
+
+export const apiPut = (endpoint, body) =>
+  apiRequest(endpoint, {
+    method: 'PUT',
+    body: body instanceof FormData ? body : JSON.stringify(body),
+  })
+
+export const apiPatch = (endpoint, body) =>
+  apiRequest(endpoint, {
+    method: 'PATCH',
+    body: body instanceof FormData ? body : JSON.stringify(body),
+  })
+
+export const apiDelete = (endpoint) =>
+  apiRequest(endpoint, {
+    method: 'DELETE',
+  })
+
+// Default public services
+export const DEFAULT_CLINICAL_SERVICES = []
+export const DEFAULT_SUPPORT_SERVICES = []
+
+
+// Separate services into clinical and support categories
+export const partitionServices = (services) => {
+  const clinical = []
+  const support = []
+
+  const clinicalKeywords = [
+    'emergency',
+    'inpatient',
+    'outpatient',
+    'maternity',
+    'paediatric',
+    'pediatric',
+    'surgical',
+    'surgery',
+    'dental',
+    'dentistry',
+    'medical',
+    'consultation',
+    'antenatal',
+    'postnatal',
+    'child health',
+    'family planning',
+    'vaccination',
+    'immunisation',
+    'immunization',
+    'minor surgery',
+  ]
+
+  const supportKeywords = [
+    'laboratory',
+    'lab services',
+    'pharmacy',
+    'diagnostic',
+    'imaging',
+    'radiology',
+    'ultrasound',
+    'x-ray',
+    'xray',
+  ]
+
+  services.forEach((service) => {
+    const department = (
+      service.department_name ||
+      service.category ||
+      ''
+    ).toLowerCase()
+
+    const serviceName = (
+      service.service_name || ''
+    ).toLowerCase()
+
+    const isClinicalByName = clinicalKeywords.some(
+      (keyword) => serviceName.includes(keyword)
+    )
+
+    const isSupportByName = supportKeywords.some(
+      (keyword) => serviceName.includes(keyword)
+    )
+
+    const isSupportDepartment =
+      department.includes('support') ||
+      department.includes('laboratory') ||
+      department.includes('pharmacy') ||
+      department.includes('diagnostic')
+
+    if (
+      isSupportByName ||
+      (isSupportDepartment && !isClinicalByName)
+    ) {
+      support.push(service)
     } else {
-      clinical.push(item);
+      // Clinical services are the default category.
+      clinical.push(service)
     }
-  });
+  })
 
-  return { clinical, support };
+  return { clinical, support }
 }
-
-export const DEFAULT_CLINICAL_SERVICES = [
-  {
-    service_id: 'default-emergency',
-    service_name: 'Emergency',
-    slug: 'emergency',
-    department_name: 'Emergency & Casualty',
-    description:
-      '24/7 rapid-response emergency care, trauma stabilization, and acute medical interventions staffed by dedicated emergency clinicians.',
-  },
-  {
-    service_id: 'default-inpatient',
-    service_name: 'Inpatient',
-    slug: 'inpatient',
-    department_name: 'Inpatient Care',
-    description:
-      'Comfortable, well-monitored general and private wards backed by round-the-clock nursing and specialist physician rounds.',
-  },
-  {
-    service_id: 'default-outpatient',
-    service_name: 'Outpatient',
-    slug: 'outpatient',
-    department_name: 'Outpatient Department',
-    description:
-      'Prompt general consultations, specialist clinics, minor procedures, and follow-up reviews without overnight admission.',
-  },
-  {
-    service_id: 'default-maternity',
-    service_name: 'Maternity',
-    slug: 'maternity',
-    department_name: 'Maternity & Reproductive Health',
-    description:
-      'Comprehensive antenatal clinics, modern delivery suites, and supportive postnatal care for mothers and newborns.',
-  },
-  {
-    service_id: 'default-paediatrics',
-    service_name: 'Paediatrics',
-    slug: 'paediatrics',
-    department_name: 'Paediatrics & Child Health',
-    description:
-      'Gentle, specialized medical care, childhood immunizations, and growth monitoring tailored for infants, children, and adolescents.',
-  },
-];
-
-export const DEFAULT_SUPPORT_SERVICES = [
-  {
-    service_id: 'default-laboratory',
-    service_name: 'Laboratory',
-    slug: 'laboratory',
-    department_name: 'Diagnostic Laboratory',
-    description:
-      'Accredited clinical pathology, hematology, microbiology, and biochemistry testing delivering accurate, timely diagnostic results.',
-  },
-  {
-    service_id: 'default-pharmacy',
-    service_name: 'Pharmacy',
-    slug: 'pharmacy',
-    department_name: 'Hospital Pharmacy',
-    description:
-      '24-hour fully stocked inpatient and outpatient pharmacy dispensing quality-assured medications with professional pharmacist counseling.',
-  },
-];

@@ -1,3 +1,4 @@
+
 from rest_framework import generics
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.exceptions import PermissionDenied
@@ -10,7 +11,17 @@ class DepartmentListCreateView(generics.ListCreateAPIView):
     serializer_class = DepartmentSerializer
 
     def get_queryset(self):
-        return Department.objects.filter(is_active=True).order_by("department_name")
+        queryset = Department.objects.order_by("department_name")
+
+        # Administrators can see active and inactive departments.
+        if (
+            self.request.user.is_authenticated
+            and self.request.user.role == "super_admin"
+        ):
+            return queryset
+
+        # Public visitors only see active departments.
+        return queryset.filter(is_active=True)
 
     def get_permissions(self):
         if self.request.method == "GET":
@@ -19,7 +30,9 @@ class DepartmentListCreateView(generics.ListCreateAPIView):
 
     def perform_create(self, serializer):
         if self.request.user.role != "super_admin":
-            raise PermissionDenied("Only the superuser can add departments.")
+            raise PermissionDenied(
+                "Only the super administrator can add departments."
+            )
         serializer.save()
 
 
@@ -35,10 +48,14 @@ class DepartmentDetailView(generics.RetrieveUpdateDestroyAPIView):
 
     def perform_update(self, serializer):
         if self.request.user.role != "super_admin":
-            raise PermissionDenied("Only the superuser can edit departments.")
+            raise PermissionDenied(
+                "Only the super administrator can edit departments."
+            )
         serializer.save()
 
     def perform_destroy(self, instance):
         if self.request.user.role != "super_admin":
-            raise PermissionDenied("Only the superuser can delete departments.")
+            raise PermissionDenied(
+                "Only the super administrator can delete departments."
+            )
         instance.delete()
