@@ -10,7 +10,7 @@ MPESA_RECEIVING_NUMBER = os.getenv("MPESA_RECEIVING_NUMBER")
 SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "rfh.ornateresidency.co.ke", "www.rfh.ornateresidency.co.ke"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -92,7 +92,11 @@ TIME_ZONE = "Africa/Nairobi"
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = "static/"
+STATIC_URL = "/api/static/" if not DEBUG else "static/"
+STATIC_ROOT=BASE_DIR / "staticfiles"
+
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER=("HTTP_X_FORWARDED_PROTO", "https")
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
@@ -125,4 +129,11 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:5173",
     "http://localhost:5174",
     "http://127.0.0.1:5174",
+    "https://rfh.ornateresidency.co.ke",
+    "https://www.rfh.ornateresidency.co.ke",
+]
+
+CSRF_TRUSTED_ORIGINS=[
+    "https://rfh.ornateresidency.co.ke",
+    "https://www.rfh.ornateresidency.co.ke",
 ]
