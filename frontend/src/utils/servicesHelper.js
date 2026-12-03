@@ -40,6 +40,13 @@ export const apiRequest = async (endpoint, options = {}) => {
     ? await response.json()
     : await response.text()
 
+  if (response.status === 401) {
+    localStorage.removeItem('rfh_access_token')
+    sessionStorage.removeItem('rfh_access_token')
+    window.location.href = '/admin/login'
+    throw new Error('Your session has expired. Please sign in again.')
+  }
+
   if (!response.ok) {
     const message =
       typeof data === 'object' && data !== null
